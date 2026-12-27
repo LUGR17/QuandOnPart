@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Calendrier blanc à contours noirs, points aux couleurs des certitudes. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,24h48a8,8 0,0 1,8 8v44a8,8 0,0 1,-8 8h-48a8,8 0,0 1,-8 -8v-44a8,8 0,0 1,8 -8z"
+        android:strokeColor="#111111"
+        android:strokeWidth="4" />
+    <path
+        android:fillColor="#111111"
+        android:pathData="M22,32a8,8 0,0 1,8 -8h48a8,8 0,0 1,8 8v10h-64z" />
+    <path android:fillColor="#15803D" android:pathData="M34,52m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#65A30D" android:pathData="M47,52m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#B45309" android:pathData="M61,52m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#B91C1C" android:pathData="M74,52m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#15803D" android:pathData="M34,65m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#65A30D" android:pathData="M47,65m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#B45309" android:pathData="M61,65m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#B91C1C" android:pathData="M74,65m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#15803D" android:pathData="M34,78m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#65A30D" android:pathData="M47,78m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#B45309" android:pathData="M61,78m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#B91C1C" android:pathData="M74,78m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+</vector>

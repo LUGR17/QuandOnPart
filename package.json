@@ -1,0 +1,39 @@
+{
+  "dependencies": {
+    "@capacitor-community/admob": "^8.5.1",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/clipboard": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/share": "^8.0.0"
+  },
+  "description": "QuandOnPart — disponibilités communes pour groupes, Android Capacitor et web/iPhone",
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "quandonpart-android",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "build:web": "tsc --noEmit && VITE_WEB_SAME_ORIGIN_API=1 vite build",
+    "cap:sync": "npm run build && cap sync android",
+    "dev": "vite --host 0.0.0.0",
+    "preview": "vite preview --host 0.0.0.0",
+    "server": "node server/index.mjs",
+    "server:backup": "node scripts/backup-sqlite.mjs",
+    "server:restore": "node scripts/restore-sqlite.mjs",
+    "test": "vitest run",
+    "test:server": "node --test server/*.test.mjs scripts/*.test.mjs",
+    "android:debug": "npm run cap:sync && cd android && ./gradlew assembleDebug",
+    "android:bundle:debug": "npm run cap:sync && cd android && ./gradlew bundleDebug",
+    "postinstall": "node scripts/patch-admob-no-banner.mjs"
+  },
+  "type": "module",
+  "version": "0.1.13"
+}

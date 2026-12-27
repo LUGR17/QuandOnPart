@@ -1,0 +1,9 @@
+{
+	"appId": "fr.lucasgrand.quandonpart",
+	"appName": "QuandOnPart",
+	"webDir": "dist",
+	"backgroundColor": "#00000000",
+	"android": {
+		"allowMixedContent": false
+	}
+}

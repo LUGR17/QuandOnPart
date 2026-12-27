@@ -1,0 +1,54 @@
+// Utilisé uniquement dans l'environnement Muse, où les processus Java ne
+// peuvent pas ouvrir directement les connexions TCP nécessaires à Gradle.
+// Les dépendances sont alors pré-téléchargées par curl/Python dans un dépôt
+// Maven local sous ~/workspace/tools. Hors de cet environnement, ne pas
+// passer ce script à Gradle : les dépôts google() et mavenCentral() du
+// projet doivent être utilisés normalement.
+def localMaven = System.getenv('QUANDONPART_MAVEN_LOCAL')
+if (localMaven) {
+    allprojects {
+        buildscript {
+            repositories {
+                clear()
+                maven { url = uri(localMaven) }
+            }
+        }
+        repositories {
+            clear()
+            maven { url = uri(localMaven) }
+        }
+    }
+}
+
+// Les processus Java de Muse ne peuvent pas ouvrir les sockets loopback
+// utilisées par les workers Gradle. La compilation Java doit donc rester
+// dans le processus Gradle principal plutôt que forker un démon javac.
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects {
+        tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+            options.fork = false
+            options.incremental = false
+        }
+    }
+}
+
+
+// L’extraction des annotations de bibliothèque lance l’outillage lint et
+// n’est pas nécessaire pour produire l’APK/AAB debug de test dans Muse.
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects {
+        tasks.configureEach { task ->
+            if (task.name ==~ /extract.*Annotations/) {
+                task.enabled = false
+                task.outputs.files.each { output ->
+                    if (output.name == 'typedefs.txt') {
+                        output.parentFile.mkdirs()
+                        if (!output.exists()) {
+                            output.text = ''
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
